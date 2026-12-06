@@ -204,6 +204,7 @@ function console_command_noclip() : console_command() constructor {
 	execute = function() {
 		if instance_exists(get_leader())
 			get_leader().noclip = !get_leader().noclip;
+			o_console.log_text($"Leader Noclip " + (get_leader().noclip ? "Enabled" : "Disabled"), c_orange);
 	}
 }
 console_command_register(console_command_noclip);
@@ -214,6 +215,7 @@ function console_command_debug_overlay() : console_command() constructor {
     desc = "Toggles the debug overlay from Gamemaker.";
     execute = function() {
         show_debug_overlay(!is_debug_overlay_open());
+		o_console.log_text($"Debug Overlay " + (is_debug_overlay_open() ? "Enabled" : "Disabled"), c_orange);
     };
 }
 console_command_register(console_command_debug_overlay);
