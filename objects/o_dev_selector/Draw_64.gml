@@ -19,6 +19,7 @@ for (var i = 0; i < array_length(display_list); i ++) {
         var i_name = _item_name(display_list[i].items[j]);
         draw_set_colour(array_contains(item_blocked, display_list[i].items[j]) ? c_gray : c_white);
         draw_text_highlighted(i_name, 35, yy - scroll, (selection == j && category == i && !search_mode));
+		_hook_item_name_icon(i_name, yy)
         draw_set_colour(c_white);
         
         // highlight overlap

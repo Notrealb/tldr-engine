@@ -17,6 +17,8 @@ last_search_input = "";
 global.console = true
 depth = DEPTH_UI.CONSOLE
 
+_hook_item_name_icon = function(i_name, yy) {}
+
 _select = function(_item) {}
 _item_name = function(_item) {
     return "undefined"

@@ -90,7 +90,7 @@ if !search_mode {
     		audio_play(snd_ui_cant_select)
     }
     
-    if keyboard_check_pressed(vk_anykey) && !array_contains(blacklist_keys, keyboard_key) {
+    if keyboard_check_pressed(vk_anykey) && !array_any(blacklist_keys, function(_elem, _ind){return keyboard_check(blacklist_keys[_ind]) ? true : false}) {
         if keyboard_string != "" {
             var possible_chr = string_char_at(keyboard_string, string_length(keyboard_string));
             if ord(possible_chr) > ord("0") && ord(possible_chr) < ord("z") {
