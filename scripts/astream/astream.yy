@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"astream",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"astream",
+  "parent":{
+    "name":"internal",
+    "path":"folders/@Engine/scripts/systems/general/internal.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

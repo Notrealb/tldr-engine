@@ -102,7 +102,7 @@ enum AUDIO {
  * - auto gain adjustment depending on set volume
  * - an option to make the sounds not stack on top of each other when playing on the same frame
  * - way to control whether the played audio is a sound or music
- * @param {asset} sound the sound to play
+ * @param {asset, string} sound the sound to play
  * @param {real} [loop] whether the sound should loop after it finishes
  * @param {real} [gain] the gain of the sound played. will be automatically mulitplied by the volume of the sound type
  * @param {real} [pitch] the pitch of the sound played. 
@@ -112,7 +112,10 @@ enum AUDIO {
  * @returns {id.Sound}
  */
 function audio_play(sound, loop = 0, gain = 1, pitch = 1, nonstack = false, type = AUDIO.SOUND, offset = 0) {
-    if nonstack && o_world.sound_on_frame == sound // exit if you're we are avoiding sound stacking
+	if is_string(sound)
+		sound = astream_create(sound);
+	
+	if nonstack && o_world.sound_on_frame == sound // exit if you're we are avoiding sound stacking
         return undefined;
     
     if offset > 0 
@@ -140,7 +143,7 @@ function audio_play(sound, loop = 0, gain = 1, pitch = 1, nonstack = false, type
 
 /**
  * plays a sound with decaying echo
- * @param {asset} sound the sound to play
+ * @param {asset, string} sound the sound to play
  * @param {real} delay the delay between the echo instances
  * @param {real} decay the decay power of the echo
  * @param {real} [gain] the gain of the sound played. will be automatically mulitplied by the volume of the sound type

@@ -2,6 +2,7 @@ selection = 0
 category = 0
 scroll = 0
 arrow_y = 0
+can_do_anything = true
 
 item_list = []
 item_blocked = []

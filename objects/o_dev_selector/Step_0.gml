@@ -18,7 +18,8 @@ if !init {
 
 global.console = true
 
-if !search_mode {
+if !can_do_anything {}
+else if !search_mode {
     // menu movement
     if keyboard_check_repeat(vk_up) {
     	selection --
