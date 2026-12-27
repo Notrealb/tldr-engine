@@ -590,6 +590,21 @@ function player_platforming_execute(){
 		audio_play(snd_spearrise);
 		instance_create(o_ui_plat_action);
 	}
+	
+	// ---- Handle Follower Hook Code + Walk Sprite Handling ----
+	player_followerhookcode_a = function(){
+		if get_leader().moving
+		or get_leader().pf_caterrecordtime > 0
+			array_insert_cycle(record, 0, __new_record());
+	};
+	player_followerhookcode_b = function(){ 
+		if y != get_leader().y
+			get_leader().pf_caterrecordtime = 14;
+		handle_walk_sprites = function(){
+			actor_platforming_animate(x - xprevious, y - yprevious, dir);
+		}
+	};
+	handle_walk_sprites = function(){}
 }
 
 function actor_platforming_animate(_dx, _dy, _dir) {
