@@ -60,7 +60,6 @@ is_party = false
 	pm_override_Verbs					  	= pointer_null
 	pm_override_ForcedKeys				  	= pointer_null
 	
-	player_movecode = "standard";
 	player_followerhookcode_reset = function(){
 		player_followerhookcode_a = function(){
 			if get_leader().moving
@@ -73,9 +72,10 @@ is_party = false
 		};
 	}
 	player_followerhookcode_reset()
+	
+	player_movecode = "standard";
 	player_hook_custom_movecode_logic_names = []
 	player_hook_custom_movecode_logic_exec = function(){}
-	
 	
 	pf_init = function() {
 		player_platforming_init()
